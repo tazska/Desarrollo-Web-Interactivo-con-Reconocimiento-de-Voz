@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vocabulary Roulette</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+  <header class="header">
+    <h1 class="header-title">Vocabulary Roulette</h1>
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+      <span class="theme-icon">&#9790;</span>
+    </button>
+  </header>
+
+  <main class="main-container">
+    <section class="wheel-section">
+      <div class="wheel-wrapper">
+        <div class="wheel-arrow" aria-hidden="true">&#9660;</div>
+        <canvas id="wheelCanvas" width="320" height="320"></canvas>
+      </div>
+    </section>
+
+    <section class="info-section">
+      <div class="word-card">
+        <span class="word-label">Current Word</span>
+        <span id="currentWord" class="word-text">Press SPIN</span>
+      </div>
+
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+
+      <div class="controls">
+        <button id="spinBtn" class="btn btn-spin">SPIN</button>
+        <button id="listenBtn" class="btn btn-listen" disabled title="Listen to pronunciation">&#9654; Listen</button>
+        <button id="speakBtn" class="btn btn-speak" disabled title="Speak the word into the microphone">🎤 Say It</button>
+      </div>
+
+      <div class="stats-card">
+        <h2 class="stats-title">Statistics</h2>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-value" id="score">0</span>
+            <span class="stat-label">Score</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value hit" id="hits">0</span>
+            <span class="stat-label">Hits</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value miss" id="errors">0</span>
+            <span class="stat-label">Errors</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="accuracy">0%</span>
+            <span class="stat-label">Accuracy</span>
+          </div>
+        </div>
+        <button id="resetStatsBtn" class="btn btn-reset">Reset Stats</button>
+      </div>
+
+      <div class="history-card">
+        <h2 class="history-title">Recent Words</h2>
+        <div id="historyList" class="history-list">
+          <span class="history-empty">No words yet</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="statusBar" class="status-bar" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
